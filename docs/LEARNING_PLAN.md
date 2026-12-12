@@ -24,13 +24,14 @@ Tasks:
 - [x] Install JDK 21 (`openjdk-21-jdk`) and set it as the default `javac`
 - [x] Free port 8080 (stop the `lab-dvwa` container)
 - [x] Write `config/TimeConfig.java` and `ping/PingController.java`
-- [ ] Fix `TimeConfig.clock()`: a `@Bean` method must not be `private`
-- [ ] Run the app; `curl localhost:8080/api/ping` and `curl localhost:8080/actuator/health`
-- [ ] Answer the 3 questions:
+- [x] Fix `TimeConfig.clock()`: a `@Bean` method must not be `private`
+- [x] Run the app (started 2026-12-12)
+- [ ] `curl localhost:8080/api/ping` and `curl localhost:8080/actuator/health`
+- [x] Answer the 3 questions (taught 2026-12-12, all answered correctly):
   1. Why inject `Clock` instead of calling `Instant.now()` directly?
   2. Why is constructor injection better than `@Autowired` on a field?
   3. Why does `/actuator/health` work with no code?
-- [ ] Add the secrets rules to `.gitignore`
+- [x] Add the secrets rules to `.gitignore`
 - [ ] Commit and push
 
 Up next: **Lesson 2: Profiles + typed config.**
