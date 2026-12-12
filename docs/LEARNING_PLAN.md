@@ -15,34 +15,27 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 1: Bootstrap + first endpoint** (Phase 1: Foundations), in progress, started 2026-12-10.
+**Lesson 2: Profiles + typed config** (Phase 1: Foundations), in progress, started 2026-12-12.
 
-Tasks:
+Tasks (one small step at a time):
 
-- [x] Generate the project on start.spring.io (Maven, Java 21, Boot 4.2.0; Web, Validation, Actuator)
-- [x] `git init`, first commit, push to GitHub
-- [x] Install JDK 21 (`openjdk-21-jdk`) and set it as the default `javac`
-- [x] Free port 8080 (stop the `lab-dvwa` container)
-- [x] Write `config/TimeConfig.java` and `ping/PingController.java`
-- [x] Fix `TimeConfig.clock()`: a `@Bean` method must not be `private`
-- [x] Run the app (started 2026-12-12)
-- [ ] `curl localhost:8080/api/ping` and `curl localhost:8080/actuator/health`
-- [x] Answer the 3 questions (taught 2026-12-12, all answered correctly):
-  1. Why inject `Clock` instead of calling `Instant.now()` directly?
-  2. Why is constructor injection better than `@Autowired` on a field?
-  3. Why does `/actuator/health` work with no code?
-- [x] Add the secrets rules to `.gitignore`
-- [ ] Commit and push
+- [x] Step 1: `OrderProperties` record bound to `app.orders`, registered with `@ConfigurationPropertiesScan`
+- [x] Step 2: `GET /api/orders/limits` reads the value through an injected `OrderProperties`
+- [x] Step 3: validation: an invalid value stops startup
+- [x] Step 4: profiles: `application-dev.properties` and `application-prod.properties`
+- [x] Step 5: override a value with an environment variable
+- [x] Step 6: add `currency` and `paymentTimeout` (`Duration`) fields
+- [ ] Check questions, then commit and push
 
-Up next: **Lesson 2: Profiles + typed config.**
+Up next: **Lesson 3: Logging + Actuator.**
 
 ## Full plan
 
 ### Phase 1: Foundations
 Understand what Spring Boot does for you before adding more libraries.
 
-- [ ] 1. Bootstrap + first endpoint ← **current**
-- [ ] 2. Profiles + typed config
+- [x] 1. Bootstrap + first endpoint
+- [ ] 2. Profiles + typed config ← **current**
 - [ ] 3. Logging + Actuator
 - [ ] 4. Inside auto-configuration
 
@@ -107,3 +100,4 @@ Talk to other systems without losing data or going down with them.
 
 - 2026-12-10: Plan agreed. Project generated and pushed. Visual project map created.
 - 2026-12-12: Fixed the JDK (JRE 21 only, javac was 17) and the port conflict (DVWA on 8080). Roadmap tree created.
+- 2026-12-12: Lesson 1 done: ping endpoint with injected Clock, secrets in .gitignore, check questions answered. Lesson 2 started.
