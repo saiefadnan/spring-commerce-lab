@@ -15,17 +15,13 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 5: PostgreSQL in Docker** (Phase 2: Domain + persistence)
+**Lesson 6: Flyway migrations** (Phase 2: Domain + persistence), not started yet.
 
-- [x] Step 1: `compose.yaml` with a Postgres service, started with `docker compose up -d`
-- [x] Step 2: move credentials into `.env` (gitignored) and commit `.env.example`
-- [x] Step 3: add the JDBC driver and datasource settings, and see HikariCP connect (the pool is lazy: the first connection opens on first use; a missing `${POSTGRES_PASSWORD}` does not fail startup, because `@ConfigurationProperties` binding keeps an unresolved placeholder as literal text, so the error only shows at the first connection)
-- [x] Step 4: Spring Boot Docker Compose support (Boot starts the container, reads its credentials from Docker, and stops it on shutdown)
-- [ ] Step 5: database health in `/actuator/health` ← **current**
+Carried over from Lesson 5:
+- Known gap: the `POSTGRES_USER` the image creates (`orders`) is a superuser. Lesson 6 adds a separate, limited app user for runtime and keeps the powerful one for migrations only.
+- Fail-fast gap: a wrong or missing DB password does not fail startup, because the Hikari pool is lazy. Flyway connects at startup, which closes this gap.
 
-Note: the old native PostgreSQL 16 install was purged on 2026-12-13, so the container uses host port 127.0.0.1:5432. Known gap: the `POSTGRES_USER` the image creates (`orders`) is a superuser. Lesson 6 adds a separate, limited app user for runtime and keeps the powerful one for migrations only.
-
-Up next after that: **Lesson 6: Flyway migrations.**
+Up next after that: **Lesson 7: JPA entities + repositories.**
 
 ## Full plan
 
@@ -40,8 +36,8 @@ Understand what Spring Boot does for you before adding more libraries.
 ### Phase 2: Domain + persistence
 Store products, users and orders in PostgreSQL with the schema under version control.
 
-- [ ] 5. PostgreSQL in Docker ← **current**
-- [ ] 6. Flyway migrations
+- [x] 5. PostgreSQL in Docker
+- [ ] 6. Flyway migrations ← **current**
 - [ ] 7. JPA entities + repositories
 - [ ] 8. Service layer
 
@@ -102,3 +98,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-12: Lesson 2 done: validated `OrderProperties` (int, String, Duration), dev/prod profiles, env var override, `/api/orders/limits` with a response DTO. Lesson 3 started.
 - 2026-12-13: Lesson 3 done: SLF4J logging and levels per profile, DevTools, safe logging rules, Actuator exposure, build info, management server on 127.0.0.1:8081 for every profile. Lesson 4 started.
 - 2026-12-13: Lesson 4 done: conditions report, ProblemDetail via property, the override ladder (property, customizer, replace), feature flag with `@ConditionalOnBooleanProperty`, singleton scope and shared-state risks. Phase 1 complete.
+- 2026-12-13: Lesson 5 done: purged the old native PostgreSQL 16; Postgres 18 in Docker Compose on 127.0.0.1:5432 with a named volume; credentials in a gitignored `.env` with fail-fast `${VAR:?}` and a committed `.env.example`; JDBC driver and HikariCP (lazy pool); Spring Boot Docker Compose support; DB health details in dev and a 503 when the DB is down. Lesson 6 next.
