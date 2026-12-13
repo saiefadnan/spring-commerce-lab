@@ -18,9 +18,9 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 **Lesson 5: PostgreSQL in Docker** (Phase 2: Domain + persistence)
 
 - [x] Step 1: `compose.yaml` with a Postgres service, started with `docker compose up -d`
-- [ ] Step 2: move credentials into `.env` (gitignored) and commit `.env.example` ← **current**
-- [ ] Step 3: add the JDBC driver and datasource settings, and see HikariCP connect
-- [ ] Step 4: Spring Boot Docker Compose support (Boot starts the container for you)
+- [x] Step 2: move credentials into `.env` (gitignored) and commit `.env.example`
+- [x] Step 3: add the JDBC driver and datasource settings, and see HikariCP connect (the pool is lazy: the first connection opens on first use; a missing `${POSTGRES_PASSWORD}` does not fail startup, because `@ConfigurationProperties` binding keeps an unresolved placeholder as literal text, so the error only shows at the first connection)
+- [ ] Step 4: Spring Boot Docker Compose support (Boot starts the container for you) ← **current**
 - [ ] Step 5: database health in `/actuator/health`
 
 Note: the old native PostgreSQL 16 install was purged on 2026-12-13, so the container uses host port 127.0.0.1:5432. Known gap: the `POSTGRES_USER` the image creates (`orders`) is a superuser. Lesson 6 adds a separate, limited app user for runtime and keeps the powerful one for migrations only.
