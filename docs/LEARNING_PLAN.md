@@ -15,20 +15,9 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 3: Logging + Actuator** (Phase 1: Foundations), in progress, started 2026-12-12.
+**Lesson 5: PostgreSQL in Docker** (Phase 2: Domain + persistence), not started yet.
 
-Tasks (one small step at a time):
-
-- [x] Step 1: add an SLF4J logger to `OrderLimitsController`
-- [x] Step 2: log levels, and changing them per package and per profile
-- [x] Side step: DevTools auto-restart
-- [x] Step 3: parameterized logging, and never logging secrets
-- [x] Step 4: Actuator endpoints: what exists vs what is exposed
-- [x] Step 5: the `info` endpoint with build info
-- [x] Step 6: a separate management port (prod only; known gap: dev and default still serve Actuator on 8080, revisit in Lesson 17)
-- [ ] Check questions, then commit and push
-
-Up next: **Lesson 4: Inside auto-configuration.**
+Up next after that: **Lesson 6: Flyway migrations.**
 
 ## Full plan
 
@@ -37,13 +26,13 @@ Understand what Spring Boot does for you before adding more libraries.
 
 - [x] 1. Bootstrap + first endpoint
 - [x] 2. Profiles + typed config
-- [ ] 3. Logging + Actuator ← **current**
-- [ ] 4. Inside auto-configuration
+- [x] 3. Logging + Actuator
+- [x] 4. Inside auto-configuration
 
 ### Phase 2: Domain + persistence
 Store products, users and orders in PostgreSQL with the schema under version control.
 
-- [ ] 5. PostgreSQL in Docker
+- [ ] 5. PostgreSQL in Docker ← **current**
 - [ ] 6. Flyway migrations
 - [ ] 7. JPA entities + repositories
 - [ ] 8. Service layer
@@ -103,3 +92,5 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-12: Fixed the JDK (JRE 21 only, javac was 17) and the port conflict (DVWA on 8080). Roadmap tree created.
 - 2026-12-12: Lesson 1 done: ping endpoint with injected Clock, secrets in .gitignore, check questions answered. Lesson 2 started.
 - 2026-12-12: Lesson 2 done: validated `OrderProperties` (int, String, Duration), dev/prod profiles, env var override, `/api/orders/limits` with a response DTO. Lesson 3 started.
+- 2026-12-13: Lesson 3 done: SLF4J logging and levels per profile, DevTools, safe logging rules, Actuator exposure, build info, management server on 127.0.0.1:8081 for every profile. Lesson 4 started.
+- 2026-12-13: Lesson 4 done: conditions report, ProblemDetail via property, the override ladder (property, customizer, replace), feature flag with `@ConditionalOnBooleanProperty`, singleton scope and shared-state risks. Phase 1 complete.
