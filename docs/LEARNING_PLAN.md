@@ -15,19 +15,20 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 2: Profiles + typed config** (Phase 1: Foundations), in progress, started 2026-12-12.
+**Lesson 3: Logging + Actuator** (Phase 1: Foundations), in progress, started 2026-12-12.
 
 Tasks (one small step at a time):
 
-- [x] Step 1: `OrderProperties` record bound to `app.orders`, registered with `@ConfigurationPropertiesScan`
-- [x] Step 2: `GET /api/orders/limits` reads the value through an injected `OrderProperties`
-- [x] Step 3: validation: an invalid value stops startup
-- [x] Step 4: profiles: `application-dev.properties` and `application-prod.properties`
-- [x] Step 5: override a value with an environment variable
-- [x] Step 6: add `currency` and `paymentTimeout` (`Duration`) fields
+- [x] Step 1: add an SLF4J logger to `OrderLimitsController`
+- [x] Step 2: log levels, and changing them per package and per profile
+- [x] Side step: DevTools auto-restart
+- [x] Step 3: parameterized logging, and never logging secrets
+- [x] Step 4: Actuator endpoints: what exists vs what is exposed
+- [x] Step 5: the `info` endpoint with build info
+- [x] Step 6: a separate management port (prod only; known gap: dev and default still serve Actuator on 8080, revisit in Lesson 17)
 - [ ] Check questions, then commit and push
 
-Up next: **Lesson 3: Logging + Actuator.**
+Up next: **Lesson 4: Inside auto-configuration.**
 
 ## Full plan
 
@@ -35,8 +36,8 @@ Up next: **Lesson 3: Logging + Actuator.**
 Understand what Spring Boot does for you before adding more libraries.
 
 - [x] 1. Bootstrap + first endpoint
-- [ ] 2. Profiles + typed config ← **current**
-- [ ] 3. Logging + Actuator
+- [x] 2. Profiles + typed config
+- [ ] 3. Logging + Actuator ← **current**
 - [ ] 4. Inside auto-configuration
 
 ### Phase 2: Domain + persistence
@@ -101,3 +102,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-10: Plan agreed. Project generated and pushed. Visual project map created.
 - 2026-12-12: Fixed the JDK (JRE 21 only, javac was 17) and the port conflict (DVWA on 8080). Roadmap tree created.
 - 2026-12-12: Lesson 1 done: ping endpoint with injected Clock, secrets in .gitignore, check questions answered. Lesson 2 started.
+- 2026-12-12: Lesson 2 done: validated `OrderProperties` (int, String, Duration), dev/prod profiles, env var override, `/api/orders/limits` with a response DTO. Lesson 3 started.
