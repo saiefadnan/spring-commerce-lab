@@ -15,7 +15,13 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 6: Flyway migrations** (Phase 2: Domain + persistence), not started yet.
+**Lesson 6: Flyway migrations** (Phase 2: Domain + persistence)
+
+- [x] Step 1: add Flyway and the first migration (`V1__create_products.sql`), and see `flyway_schema_history` (a failed DDL migration rolls back fully on Postgres)
+- [ ] Step 2: migrations are immutable: see the checksum error, then change the schema with a new `V2` file ← **current**
+- [ ] Step 3: fail fast: a bad DB password now stops startup
+- [ ] Step 4: least privilege: a limited runtime user for the app, the owner user only for migrations
+- [ ] Step 5: production safety settings (`clean-disabled`, `validate-on-migrate`, out-of-order rules)
 
 Carried over from Lesson 5:
 - Known gap: the `POSTGRES_USER` the image creates (`orders`) is a superuser. Lesson 6 adds a separate, limited app user for runtime and keeps the powerful one for migrations only.
