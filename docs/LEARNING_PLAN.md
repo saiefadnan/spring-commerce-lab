@@ -20,15 +20,15 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 - [x] Step 1: add Flyway and the first migration (`V1__create_products.sql`), and see `flyway_schema_history` (a failed DDL migration rolls back fully on Postgres)
 - [x] Step 2: migrations are immutable: see the checksum error, then change the schema with a new `V2` file (lesson learned: DevTools applied a half-written V2, so `db/migration/**` is now excluded from restarts)
 - [x] Step 3: fail fast: a bad DB password now stops startup (Flyway connects before Tomcat starts accepting requests)
-- [ ] Step 4: least privilege: a limited runtime user for the app, the owner user only for migrations ← **current**
+- [x] Step 4: least privilege: a limited runtime user for the app, the owner user only for migrations
     - [x] 4a: `orders_app` role created by `docker/postgres/init/01-create-app-user.sh` on first DB start
     - [x] 4b: `V3__grant_app_role.sql`: row-level rights (no DDL), default privileges for future tables, no access to `flyway_schema_history`
     - [x] 4c: Spring uses `orders_app` for the app and `orders` only for Flyway (`org.springframework.boot.ignore` label, `.env` imported in dev only)
-    - [ ] 4d: cold start: wait for Postgres to be ready (the ignore label also turns off Boot's readiness wait)
-- [ ] Step 5: production safety settings (`clean-disabled`, `validate-on-migrate`, out-of-order rules)
+    - [x] 4d: cold start: `pg_isready` healthcheck over TCP plus `spring.docker.compose.start.arguments=--wait`
+- [ ] Step 5: production safety settings (`clean-disabled`, `validate-on-migrate`, out-of-order rules) ← **current**
 
 Carried over from Lesson 5:
-- Known gap: the `POSTGRES_USER` the image creates (`orders`) is a superuser. Lesson 6 adds a separate, limited app user for runtime and keeps the powerful one for migrations only.
+- Known gap: closed in Step 4. The app runs as `orders_app`; the superuser `orders` is only used by Flyway at startup.
 - Fail-fast gap: closed in Step 3. Flyway connects at startup, so a bad DB password now stops startup.
 
 Up next after that: **Lesson 7: JPA entities + repositories.**
