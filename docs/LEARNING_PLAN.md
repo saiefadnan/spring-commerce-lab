@@ -15,23 +15,9 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 6: Flyway migrations** (Phase 2: Domain + persistence)
+**Lesson 7: JPA entities + repositories** (Phase 2: Domain + persistence), not started yet.
 
-- [x] Step 1: add Flyway and the first migration (`V1__create_products.sql`), and see `flyway_schema_history` (a failed DDL migration rolls back fully on Postgres)
-- [x] Step 2: migrations are immutable: see the checksum error, then change the schema with a new `V2` file (lesson learned: DevTools applied a half-written V2, so `db/migration/**` is now excluded from restarts)
-- [x] Step 3: fail fast: a bad DB password now stops startup (Flyway connects before Tomcat starts accepting requests)
-- [x] Step 4: least privilege: a limited runtime user for the app, the owner user only for migrations
-    - [x] 4a: `orders_app` role created by `docker/postgres/init/01-create-app-user.sh` on first DB start
-    - [x] 4b: `V3__grant_app_role.sql`: row-level rights (no DDL), default privileges for future tables, no access to `flyway_schema_history`
-    - [x] 4c: Spring uses `orders_app` for the app and `orders` only for Flyway (`org.springframework.boot.ignore` label, `.env` imported in dev only)
-    - [x] 4d: cold start: `pg_isready` healthcheck over TCP plus `spring.docker.compose.start.arguments=--wait`
-- [ ] Step 5: production safety settings (`clean-disabled`, `validate-on-migrate`, out-of-order rules) ← **current**
-
-Carried over from Lesson 5:
-- Known gap: closed in Step 4. The app runs as `orders_app`; the superuser `orders` is only used by Flyway at startup.
-- Fail-fast gap: closed in Step 3. Flyway connects at startup, so a bad DB password now stops startup.
-
-Up next after that: **Lesson 7: JPA entities + repositories.**
+Up next after that: **Lesson 8: Service layer + transactions.**
 
 ## Full plan
 
@@ -47,8 +33,8 @@ Understand what Spring Boot does for you before adding more libraries.
 Store products, users and orders in PostgreSQL with the schema under version control.
 
 - [x] 5. PostgreSQL in Docker
-- [ ] 6. Flyway migrations ← **current**
-- [ ] 7. JPA entities + repositories
+- [x] 6. Flyway migrations
+- [ ] 7. JPA entities + repositories ← **current**
 - [ ] 8. Service layer
 
 ### Phase 3: API design
@@ -109,3 +95,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-13: Lesson 3 done: SLF4J logging and levels per profile, DevTools, safe logging rules, Actuator exposure, build info, management server on 127.0.0.1:8081 for every profile. Lesson 4 started.
 - 2026-12-13: Lesson 4 done: conditions report, ProblemDetail via property, the override ladder (property, customizer, replace), feature flag with `@ConditionalOnBooleanProperty`, singleton scope and shared-state risks. Phase 1 complete.
 - 2026-12-13: Lesson 5 done: purged the old native PostgreSQL 16; Postgres 18 in Docker Compose on 127.0.0.1:5432 with a named volume; credentials in a gitignored `.env` with fail-fast `${VAR:?}` and a committed `.env.example`; JDBC driver and HikariCP (lazy pool); Spring Boot Docker Compose support; DB health details in dev and a 503 when the DB is down. Lesson 6 next.
+- 2026-12-15: Lesson 6 done: Flyway V1-V3 (products table, widened name, grants); immutable migrations and the checksum guard (plus a DevTools trap with a half-written V2); startup fails fast on a bad DB password; least privilege with `orders_app` for the app and `orders` for Flyway only; `pg_isready` healthcheck with `up --wait` for cold starts; Flyway safety switches pinned in the base config. Lesson 7 next.
