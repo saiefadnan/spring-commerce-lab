@@ -23,7 +23,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 - [ ] Step 4: least privilege: a limited runtime user for the app, the owner user only for migrations ← **current**
     - [x] 4a: `orders_app` role created by `docker/postgres/init/01-create-app-user.sh` on first DB start
     - [x] 4b: `V3__grant_app_role.sql`: row-level rights (no DDL), default privileges for future tables, no access to `flyway_schema_history`
-    - [ ] 4c: Spring uses `orders_app` for the app and `orders` only for Flyway
+    - [x] 4c: Spring uses `orders_app` for the app and `orders` only for Flyway (`org.springframework.boot.ignore` label, `.env` imported in dev only)
+    - [ ] 4d: cold start: wait for Postgres to be ready (the ignore label also turns off Boot's readiness wait)
 - [ ] Step 5: production safety settings (`clean-disabled`, `validate-on-migrate`, out-of-order rules)
 
 Carried over from Lesson 5:
@@ -87,7 +88,7 @@ Confidence to change code without fear.
 Run it, watch it and fix it in production.
 
 - [ ] 26. Observability
-- [ ] 27. Config + secrets
+- [ ] 27. Config + secrets (also: split DB roles into 3: an admin superuser, a non-superuser `orders_owner` for Flyway, and `orders_app`)
 - [ ] 28. Container + runtime
 - [ ] 29. CI pipeline
 
