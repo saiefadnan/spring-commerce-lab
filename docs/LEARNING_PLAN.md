@@ -15,7 +15,13 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 7: JPA entities + repositories** (Phase 2: Domain + persistence), not started yet.
+**Lesson 7: JPA entities + repositories** (Phase 2: Domain + persistence)
+
+- [x] Step 1: add Spring Data JPA, with `ddl-auto=validate` because Flyway owns the schema
+- [ ] Step 2: the `Product` entity mapped to `products`, and see validate catch a mismatch ← **current**
+- [ ] Step 3: `ProductRepository`: save and load real rows as `orders_app`
+- [ ] Step 4: see the SQL: SQL logging, and turning off `open-in-view`
+- [ ] Step 5: optimistic locking with `@Version` (a `V4` migration adds the column)
 
 Up next after that: **Lesson 8: Service layer + transactions.**
 
