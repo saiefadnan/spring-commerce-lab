@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "products")
@@ -32,6 +33,9 @@ public class Product {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Version
+    private Long version;
+
     protected Product() {
         // Default constructor for JPA
     }
@@ -45,6 +49,7 @@ public class Product {
     }
 
     public Long getId() { return id; }
+    public Long getVersion() { return version; }
     public String getSku() { return sku; }
     public String getName() { return name; }
     public BigDecimal getPrice() { return price; }
