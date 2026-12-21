@@ -19,8 +19,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 - [x] Step 1: add Spring Data JPA, with `ddl-auto=validate` because Flyway owns the schema
 - [x] Step 2: the `Product` entity mapped to `products`, and see validate catch a mismatch (private fields, getters only, no setters)
-- [ ] Step 3: `ProductRepository`: save and load real rows as `orders_app` ← **current**
-- [ ] Step 4: see the SQL: SQL logging, and turning off `open-in-view`
+- [x] Step 3: `ProductRepository`: save and load real rows as `orders_app` (dev-only `ProductSeeder`, idempotent via `findBySku`)
+- [ ] Step 4: see the SQL: SQL logging, and turning off `open-in-view` ← **current**
 - [ ] Step 5: optimistic locking with `@Version` (a `V4` migration adds the column)
 
 Up next after that: **Lesson 8: Service layer + transactions.**
