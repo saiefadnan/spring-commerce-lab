@@ -15,15 +15,9 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 7: JPA entities + repositories** (Phase 2: Domain + persistence)
+**Lesson 8: Service layer + transactions** (Phase 2: Domain + persistence)
 
-- [x] Step 1: add Spring Data JPA, with `ddl-auto=validate` because Flyway owns the schema
-- [x] Step 2: the `Product` entity mapped to `products`, and see validate catch a mismatch (private fields, getters only, no setters)
-- [x] Step 3: `ProductRepository`: save and load real rows as `orders_app` (dev-only `ProductSeeder`, idempotent via `findBySku`)
-- [x] Step 4: see the SQL: SQL logging, and turning off `open-in-view` (SQL and bind values logged in dev only)
-- [ ] Step 5: optimistic locking with `@Version` (a `V4` migration adds the column) ← **current**
-
-Up next after that: **Lesson 8: Service layer + transactions.**
+Steps are added as the lesson goes. Topics: a `ProductService` between controllers and repositories, `@Transactional` boundaries, read-only transactions, rollback rules, and what a managed entity means inside a transaction.
 
 ## Full plan
 
@@ -40,8 +34,8 @@ Store products, users and orders in PostgreSQL with the schema under version con
 
 - [x] 5. PostgreSQL in Docker
 - [x] 6. Flyway migrations
-- [ ] 7. JPA entities + repositories ← **current**
-- [ ] 8. Service layer
+- [x] 7. JPA entities + repositories
+- [ ] 8. Service layer ← **current**
 
 ### Phase 3: API design
 A clean, predictable HTTP API that never leaks internals.
@@ -102,3 +96,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-13: Lesson 4 done: conditions report, ProblemDetail via property, the override ladder (property, customizer, replace), feature flag with `@ConditionalOnBooleanProperty`, singleton scope and shared-state risks. Phase 1 complete.
 - 2026-12-13: Lesson 5 done: purged the old native PostgreSQL 16; Postgres 18 in Docker Compose on 127.0.0.1:5432 with a named volume; credentials in a gitignored `.env` with fail-fast `${VAR:?}` and a committed `.env.example`; JDBC driver and HikariCP (lazy pool); Spring Boot Docker Compose support; DB health details in dev and a 503 when the DB is down. Lesson 6 next.
 - 2026-12-15: Lesson 6 done: Flyway V1-V3 (products table, widened name, grants); immutable migrations and the checksum guard (plus a DevTools trap with a half-written V2); startup fails fast on a bad DB password; least privilege with `orders_app` for the app and `orders` for Flyway only; `pg_isready` healthcheck with `up --wait` for cold starts; Flyway safety switches pinned in the base config. Lesson 7 next.
+- 2026-12-29: Lesson 7 done: Spring Data JPA with `ddl-auto=validate` (Flyway builds, Hibernate checks); `Product` entity with private fields, getters and no setters; `ProductRepository` with `findBySku` and an idempotent dev-only seeder; SQL and bind logging in dev; `open-in-view` off; optimistic locking via `V4` and `@Version`, proven with a throwaway two-copy demo; `decreaseStock` guards (`IllegalArgumentException` for bad input, `IllegalStateException` for insufficient stock); always use the return value of `save` (merge returns a new copy). Lesson 8 next.
