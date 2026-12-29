@@ -17,7 +17,12 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 **Lesson 8: Service layer + transactions** (Phase 2: Domain + persistence)
 
-Steps are added as the lesson goes. Topics: a `ProductService` between controllers and repositories, `@Transactional` boundaries, read-only transactions, rollback rules, and what a managed entity means inside a transaction.
+- [ ] Step 1: the three layers (controller, service, repository) and a first `ProductService.reserveStock` ← **current**
+- [ ] Step 2: `@Transactional`: one unit of work, managed entities and dirty checking (no explicit `save`)
+- [ ] Step 3: rollback: an exception halfway through undoes every write
+- [ ] Step 4: read-only transactions for queries
+
+Up next after that: **Lesson 9: DTOs + mapping** (Phase 3: API design).
 
 ## Full plan
 
