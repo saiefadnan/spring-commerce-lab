@@ -55,4 +55,10 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public int getStock() { return stock; }
     public Instant getCreatedAt() { return createdAt; }
+
+    public void decreaseStock(int qty) { 
+        if(qty<=0) throw new IllegalArgumentException("Quantity must be positive");
+        if(qty>this.stock) throw new IllegalStateException("Not enough stock for " + sku + ": requested " + qty + ", available " + stock);
+        this.stock -= qty;
+    }
 }
