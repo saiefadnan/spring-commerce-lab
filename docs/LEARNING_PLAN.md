@@ -19,8 +19,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 - [x] Step 1: the three layers (controller, service, repository) and a first `ProductService.reserveStock` (injected dependencies are `private final`)
 - [x] Step 2: `@Transactional`: one unit of work, managed entities and dirty checking (no explicit `save`; the UPDATE is flushed at commit)
-- [ ] Step 3: rollback: an exception halfway through undoes every write ← **current**
-- [ ] Step 4: read-only transactions for queries
+- [x] Step 3: rollback: an exception halfway through undoes every write (auto-flush before queries; sent is not committed; no transaction means detached entities and lost changes)
+- [ ] Step 4: read-only transactions for queries ← **current**
 
 Up next after that: **Lesson 9: DTOs + mapping** (Phase 3: API design).
 

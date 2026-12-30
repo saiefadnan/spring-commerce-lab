@@ -17,7 +17,7 @@ public class ProductService {
         return repository.findBySku(sku).orElseThrow(() -> new IllegalArgumentException("Unknown product sku: " + sku));
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public Product reserveStock(String sku, int quantity) {
         Product product = loadBySku(sku);
         product.decreaseStock(quantity);
@@ -30,5 +30,10 @@ public class ProductService {
             Product product = loadBySku(request.sku());
             product.decreaseStock(request.quantity());
         }
+    }
+
+    @Transactional(readOnly = true)
+    public Product getProductBySku(String sku) {
+        return loadBySku(sku);
     }
 }
