@@ -55,6 +55,7 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public int getStock() { return stock; }
     public Instant getCreatedAt() { return createdAt; }
+    public boolean isInStock() { return stock > 0; }
 
     public void decreaseStock(int qty) { 
         if(qty<=0) throw new IllegalArgumentException("Quantity must be positive");

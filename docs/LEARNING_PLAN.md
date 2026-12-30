@@ -15,14 +15,12 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 8: Service layer + transactions** (Phase 2: Domain + persistence)
+**Lesson 9: DTOs + mapping** (Phase 3: API design)
 
-- [x] Step 1: the three layers (controller, service, repository) and a first `ProductService.reserveStock` (injected dependencies are `private final`)
-- [x] Step 2: `@Transactional`: one unit of work, managed entities and dirty checking (no explicit `save`; the UPDATE is flushed at commit)
-- [x] Step 3: rollback: an exception halfway through undoes every write (auto-flush before queries; sent is not committed; no transaction means detached entities and lost changes)
-- [ ] Step 4: read-only transactions for queries ← **current**
-
-Up next after that: **Lesson 9: DTOs + mapping** (Phase 3: API design).
+- [x] Step 1: why entities never go out as JSON, and a `ProductResponse` record with a `from(Product)` mapper (`inStock` derived by `Product.isInStock()`)
+- [x] Step 2: `ProductController` with `GET /api/v1/products/{sku}` returning the DTO (error responses never include the stack trace or message: `spring.web.error.*` in the base config)
+- [ ] Step 3: a `CreateProductRequest` record and `POST /api/v1/products`, and seeing mass assignment blocked ← **current**
+- [ ] Step 4: `/api/v1` versioning and where mapping lives (controller, service or mapper)
 
 ## Full plan
 
@@ -40,12 +38,12 @@ Store products, users and orders in PostgreSQL with the schema under version con
 - [x] 5. PostgreSQL in Docker
 - [x] 6. Flyway migrations
 - [x] 7. JPA entities + repositories
-- [ ] 8. Service layer ← **current**
+- [x] 8. Service layer
 
 ### Phase 3: API design
 A clean, predictable HTTP API that never leaks internals.
 
-- [ ] 9. DTOs + mapping
+- [ ] 9. DTOs + mapping ← **current**
 - [ ] 10. Validation
 - [ ] 11. Error handling (ProblemDetail)
 - [ ] 12. Pagination + OpenAPI
@@ -102,3 +100,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-13: Lesson 5 done: purged the old native PostgreSQL 16; Postgres 18 in Docker Compose on 127.0.0.1:5432 with a named volume; credentials in a gitignored `.env` with fail-fast `${VAR:?}` and a committed `.env.example`; JDBC driver and HikariCP (lazy pool); Spring Boot Docker Compose support; DB health details in dev and a 503 when the DB is down. Lesson 6 next.
 - 2026-12-15: Lesson 6 done: Flyway V1-V3 (products table, widened name, grants); immutable migrations and the checksum guard (plus a DevTools trap with a half-written V2); startup fails fast on a bad DB password; least privilege with `orders_app` for the app and `orders` for Flyway only; `pg_isready` healthcheck with `up --wait` for cold starts; Flyway safety switches pinned in the base config. Lesson 7 next.
 - 2026-12-29: Lesson 7 done: Spring Data JPA with `ddl-auto=validate` (Flyway builds, Hibernate checks); `Product` entity with private fields, getters and no setters; `ProductRepository` with `findBySku` and an idempotent dev-only seeder; SQL and bind logging in dev; `open-in-view` off; optimistic locking via `V4` and `@Version`, proven with a throwaway two-copy demo; `decreaseStock` guards (`IllegalArgumentException` for bad input, `IllegalStateException` for insufficient stock); always use the return value of `save` (merge returns a new copy). Lesson 8 next.
+- 2026-12-30: Lesson 8 done: `ProductService` between controllers and repositories (injected dependencies `private final`); `@Transactional` with managed entities, snapshots and dirty checking (no explicit `save`, UPDATE flushed at commit); `reserveAll` with all-or-nothing rollback, auto-flush before queries, and sent-is-not-committed; detached entities lose changes without a transaction; `readOnly = true` for queries, and the silent no-write bug when it lands on a write method (it slipped into a commit and was fixed). Lesson 9 next.
