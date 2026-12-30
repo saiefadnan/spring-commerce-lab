@@ -1,5 +1,7 @@
 package com.example.orders.product;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,10 +13,22 @@ public class ProductService {
 
     }
 
+    private Product loadBySku(String sku){
+        return repository.findBySku(sku).orElseThrow(() -> new IllegalArgumentException("Unknown product sku: " + sku));
+    }
+
     @Transactional
     public Product reserveStock(String sku, int quantity) {
-        Product product = repository.findBySku(sku).orElseThrow(() -> new IllegalArgumentException("Unknown product sku: " + sku)); 
+        Product product = loadBySku(sku);
         product.decreaseStock(quantity);
         return product;
+    }
+
+    @Transactional
+    public void reserveAll(List<StockRequest> requests) {
+        for(StockRequest request : requests){
+            Product product = loadBySku(request.sku());
+            product.decreaseStock(request.quantity());
+        }
     }
 }
