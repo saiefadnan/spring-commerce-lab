@@ -15,12 +15,12 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 9: DTOs + mapping** (Phase 3: API design)
+**Lesson 10: Validation** (Phase 3: API design)
 
-- [x] Step 1: why entities never go out as JSON, and a `ProductResponse` record with a `from(Product)` mapper (`inStock` derived by `Product.isInStock()`)
-- [x] Step 2: `ProductController` with `GET /api/v1/products/{sku}` returning the DTO (error responses never include the stack trace or message: `spring.web.error.*` in the base config)
-- [x] Step 3: `CreateProductRequest` record and `POST /api/v1/products` returning 201 + `Location`. Mass assignment verified blocked: `id`, `version`, `createdAt` in the JSON were ignored. Duplicate sku throws `IllegalStateException` (500 until Lesson 11, then 409)
-- [ ] Step 4: `/api/v1` versioning and where mapping lives (controller, service or mapper) ← **current**
+- [ ] Step 1: Bean Validation annotations on `CreateProductRequest` (`@NotBlank`, `@Size`, `@Positive`, `@PositiveOrZero`) and `@Valid` on the controller parameter ← **current**
+- [ ] Step 2: send bad JSON and read the 400 response (`MethodArgumentNotValidException`)
+- [ ] Step 3: input validation versus domain rules (why `Product.decreaseStock` keeps its own checks)
+- [ ] Step 4: format rules with `@Pattern` (sku shape) and `null` versus a primitive `int`
 
 ## Full plan
 
@@ -43,8 +43,8 @@ Store products, users and orders in PostgreSQL with the schema under version con
 ### Phase 3: API design
 A clean, predictable HTTP API that never leaks internals.
 
-- [ ] 9. DTOs + mapping ← **current**
-- [ ] 10. Validation
+- [x] 9. DTOs + mapping
+- [ ] 10. Validation ← **current**
 - [ ] 11. Error handling (ProblemDetail)
 - [ ] 12. Pagination + OpenAPI
 
@@ -101,3 +101,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-15: Lesson 6 done: Flyway V1-V3 (products table, widened name, grants); immutable migrations and the checksum guard (plus a DevTools trap with a half-written V2); startup fails fast on a bad DB password; least privilege with `orders_app` for the app and `orders` for Flyway only; `pg_isready` healthcheck with `up --wait` for cold starts; Flyway safety switches pinned in the base config. Lesson 7 next.
 - 2026-12-29: Lesson 7 done: Spring Data JPA with `ddl-auto=validate` (Flyway builds, Hibernate checks); `Product` entity with private fields, getters and no setters; `ProductRepository` with `findBySku` and an idempotent dev-only seeder; SQL and bind logging in dev; `open-in-view` off; optimistic locking via `V4` and `@Version`, proven with a throwaway two-copy demo; `decreaseStock` guards (`IllegalArgumentException` for bad input, `IllegalStateException` for insufficient stock); always use the return value of `save` (merge returns a new copy). Lesson 8 next.
 - 2026-12-30: Lesson 8 done: `ProductService` between controllers and repositories (injected dependencies `private final`); `@Transactional` with managed entities, snapshots and dirty checking (no explicit `save`, UPDATE flushed at commit); `reserveAll` with all-or-nothing rollback, auto-flush before queries, and sent-is-not-committed; detached entities lose changes without a transaction; `readOnly = true` for queries, and the silent no-write bug when it lands on a write method (it slipped into a commit and was fixed). Lesson 9 next.
+- 2026-12-31: Lesson 9 done: `ProductResponse` output DTO with a `from(Product)` mapper (no id, version or raw stock); `GET /api/v1/products/{sku}`; error responses hide the stack trace and message (`spring.web.error.*`); `CreateProductRequest` input DTO and `POST /api/v1/products` returning 201 with a `Location` header; mass assignment verified blocked in the DB (`id`, `version`, `createdAt` ignored); duplicate sku throws `IllegalStateException` (500 for now, 409 in Lesson 11); breaking versus non-breaking API changes and `/api/v2`; the service returns entities and the controller maps them; lazy loading and `LazyInitializationException` with open-in-view off previewed. Lesson 10 next.
