@@ -17,9 +17,9 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 **Lesson 10: Validation** (Phase 3: API design)
 
-- [ ] Step 1: Bean Validation annotations on `CreateProductRequest` (`@NotBlank`, `@Size`, `@Positive`, `@PositiveOrZero`) and `@Valid` on the controller parameter ← **current**
-- [ ] Step 2: send bad JSON and read the 400 response (`MethodArgumentNotValidException`)
-- [ ] Step 3: input validation versus domain rules (why `Product.decreaseStock` keeps its own checks)
+- [x] Step 1: Bean Validation annotations on `CreateProductRequest` (`@NotBlank` for text, `@NotNull` for numbers because other constraints skip null, `@Size`, `@Positive`, `@PositiveOrZero`) and `@Valid` on the controller parameter
+- [x] Step 2: bad JSON gives a 400 that names no fields; the `MethodArgumentNotValidException` lists every failed field (seen via `ExceptionHandlerExceptionResolver` DEBUG logging in dev)
+- [ ] Step 3: input validation versus domain rules (why `Product.decreaseStock` keeps its own checks) ← **current**
 - [ ] Step 4: format rules with `@Pattern` (sku shape) and `null` versus a primitive `int`
 
 ## Full plan
