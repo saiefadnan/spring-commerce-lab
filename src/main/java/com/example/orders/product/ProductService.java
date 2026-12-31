@@ -1,5 +1,6 @@
 package com.example.orders.product;
 
+import java.time.Clock;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -8,9 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ProductService {
     private final ProductRepository repository;
-    public ProductService(ProductRepository repository) {
-        this.repository = repository;   
+    private final Clock clock;
 
+    public ProductService(ProductRepository repository, Clock clock) {
+        this.repository = repository;
+        this.clock = clock;
     }
 
     private Product loadBySku(String sku){
@@ -35,5 +38,14 @@ public class ProductService {
     @Transactional(readOnly = true)
     public Product getProductBySku(String sku) {
         return loadBySku(sku);
+    }
+
+    @Transactional
+    public Product createProduct(CreateProductRequest request) {
+        if(repository.findBySku(request.sku()).isPresent()){
+            throw new IllegalStateException("Product with sku " + request.sku() + " already exists");
+        }
+        Product product = new Product(request.sku(), request.name(), request.price(), request.stock(), clock.instant());
+        return repository.save(product);
     }
 }

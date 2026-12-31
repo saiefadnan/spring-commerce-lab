@@ -19,8 +19,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 - [x] Step 1: why entities never go out as JSON, and a `ProductResponse` record with a `from(Product)` mapper (`inStock` derived by `Product.isInStock()`)
 - [x] Step 2: `ProductController` with `GET /api/v1/products/{sku}` returning the DTO (error responses never include the stack trace or message: `spring.web.error.*` in the base config)
-- [ ] Step 3: a `CreateProductRequest` record and `POST /api/v1/products`, and seeing mass assignment blocked ← **current**
-- [ ] Step 4: `/api/v1` versioning and where mapping lives (controller, service or mapper)
+- [x] Step 3: `CreateProductRequest` record and `POST /api/v1/products` returning 201 + `Location`. Mass assignment verified blocked: `id`, `version`, `createdAt` in the JSON were ignored. Duplicate sku throws `IllegalStateException` (500 until Lesson 11, then 409)
+- [ ] Step 4: `/api/v1` versioning and where mapping lives (controller, service or mapper) ← **current**
 
 ## Full plan
 
