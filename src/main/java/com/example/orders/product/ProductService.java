@@ -43,7 +43,7 @@ public class ProductService {
     @Transactional
     public Product createProduct(CreateProductRequest request) {
         if(repository.findBySku(request.sku()).isPresent()){
-            throw new IllegalStateException("Product with sku " + request.sku() + " already exists");
+            throw new DuplicateSkuException(request.sku());
         }
         Product product = new Product(request.sku(), request.name(), request.price(), request.stock(), clock.instant());
         return repository.save(product);
