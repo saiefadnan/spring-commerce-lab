@@ -15,14 +15,12 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 11: Error handling (ProblemDetail)** (Phase 3: API design)
+**Lesson 12: Pagination + OpenAPI** (Phase 3: API design)
 
-- [x] Step 1: a `@RestControllerAdvice` with `@ExceptionHandler` (in `web/GlobalExceptionHandler`), and a custom `ProductNotFoundException` so an unknown sku returns 404 instead of 500
-- [x] Step 2: conflicts as 409: a custom `DuplicateSkuException` from the service, and `DataIntegrityViolationException` from the `UNIQUE` race (fixed message, real cause only in the log)
-- [ ] Step 3: extend `ResponseEntityExceptionHandler` and return validation errors as 400 with a list of fields and messages (never the rejected values) ← **current**
-- [ ] Step 4: a catch-all 500 that logs the details on the server and returns a generic ProblemDetail
-
-Not enough stock (409) is mapped when an endpoint first reaches `decreaseStock` (the order lessons).
+- [ ] Step 1: `GET /api/v1/products` returning a page (`Pageable`, `Page`) mapped to DTOs ← **current**
+- [ ] Step 2: a maximum page size, and sorting limited to an allow-list of fields
+- [ ] Step 3: filtering (name contains, price range)
+- [ ] Step 4: springdoc OpenAPI with Swagger UI in dev only
 
 ## Full plan
 
@@ -47,8 +45,8 @@ A clean, predictable HTTP API that never leaks internals.
 
 - [x] 9. DTOs + mapping
 - [x] 10. Validation
-- [ ] 11. Error handling (ProblemDetail) ← **current**
-- [ ] 12. Pagination + OpenAPI
+- [x] 11. Error handling (ProblemDetail)
+- [ ] 12. Pagination + OpenAPI ← **current**
 
 ### Phase 4: Security
 Only the right people can do the right things.
@@ -105,3 +103,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-30: Lesson 8 done: `ProductService` between controllers and repositories (injected dependencies `private final`); `@Transactional` with managed entities, snapshots and dirty checking (no explicit `save`, UPDATE flushed at commit); `reserveAll` with all-or-nothing rollback, auto-flush before queries, and sent-is-not-committed; detached entities lose changes without a transaction; `readOnly = true` for queries, and the silent no-write bug when it lands on a write method (it slipped into a commit and was fixed). Lesson 9 next.
 - 2026-12-31: Lesson 9 done: `ProductResponse` output DTO with a `from(Product)` mapper (no id, version or raw stock); `GET /api/v1/products/{sku}`; error responses hide the stack trace and message (`spring.web.error.*`); `CreateProductRequest` input DTO and `POST /api/v1/products` returning 201 with a `Location` header; mass assignment verified blocked in the DB (`id`, `version`, `createdAt` ignored); duplicate sku throws `IllegalStateException` (500 for now, 409 in Lesson 11); breaking versus non-breaking API changes and `/api/v2`; the service returns entities and the controller maps them; lazy loading and `LazyInitializationException` with open-in-view off previewed. Lesson 10 next.
 - 2027-01-02: Lesson 10 done: Bean Validation on `CreateProductRequest` with `@Valid` in the controller; `@NotBlank` for text, `@NotNull` for numbers (other constraints skip null), `@Size` matching the column lengths, `@Positive`/`@PositiveOrZero`, `@Pattern` with a custom message for the sku format; every failed field is reported at once (`MethodArgumentNotValidException`, seen via `ExceptionHandlerExceptionResolver` DEBUG in dev); three layers (DTO, domain, DB constraints) and why `@Version` cannot stop duplicate INSERTs; Jackson 3 rejects a missing primitive by default (`FAIL_ON_NULL_FOR_PRIMITIVES`), so required numbers use wrapper types plus `@NotNull` to get a named field error. Lesson 11 next.
+- 2027-01-02: Lesson 11 done: `web/GlobalExceptionHandler` (`@RestControllerAdvice` extending `ResponseEntityExceptionHandler`, so Boot's built-in ProblemDetail handler backs off); own exceptions only (`ProductNotFoundException` 404, `DuplicateSkuException` 409), never generic `IllegalArgumentException`/`IllegalStateException`; `DataIntegrityViolationException` 409 with a fixed message and the real cause in a WARN log; `handleMethodArgumentNotValid` override adds an `errors` list of `FieldViolation(field, message)` without rejected values; catch-all `Exception` handler returns a generic 500 and logs the stack trace at ERROR. Rule: send `ex.getMessage()` only for exceptions whose message we wrote. A short faster-pace experiment was reverted at the user's request. Lesson 12 next.
