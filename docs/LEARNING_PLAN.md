@@ -18,8 +18,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 **Lesson 12: Pagination + OpenAPI** (Phase 3: API design)
 
 - [x] Step 1: `GET /api/v1/products` returning a page (`Pageable`, `Page`) mapped to DTOs and wrapped in a generic `web/PageResponse<T>` record (no raw `Page` in JSON)
-- [ ] Step 2: a maximum page size, and sorting limited to an allow-list of fields ← **current**
-- [ ] Step 3: filtering (name contains, price range)
+- [x] Step 2: default sort by `sku` (`@PageableDefault` silently sets size 10 unless given), `max-page-size=100`, sort allow-list with `InvalidSortException` (400; stops leaking hidden fields through ordering), and `sku` as a tie-breaker in the service
+- [ ] Step 3: filtering (name contains, price range) ← **current**
 - [ ] Step 4: springdoc OpenAPI with Swagger UI in dev only
 
 ## Full plan

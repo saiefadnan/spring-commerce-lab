@@ -5,8 +5,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.domain.Page; 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 public class ProductService {
@@ -53,6 +55,8 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public Page<Product> listProducts(Pageable pageable) {
-        return repository.findAll(pageable);
+        Sort stableSort = pageable.getSort().and(Sort.by("sku"));   
+        Pageable stable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), stableSort);
+        return repository.findAll(stable);
     }
 }
