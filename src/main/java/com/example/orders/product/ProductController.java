@@ -3,6 +3,7 @@ package com.example.orders.product;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.orders.web.InvalidSortException;
 import com.example.orders.web.PageResponse;
 
 import jakarta.validation.Valid;
@@ -10,8 +11,10 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 
 import java.net.URI;
+import java.util.Set;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RequestMapping("/api/v1/products")
 public class ProductController {
     private final ProductService productService;
+    private static final Set<String> SORTABLE = Set.of("sku", "name", "price");
 
     public ProductController(ProductService productService) {
         this.productService = productService;
@@ -44,7 +48,12 @@ public class ProductController {
     }
     
     @GetMapping
-    PageResponse<ProductResponse> listProducts(@PageableDefault(sort = "sku") Pageable pageable) {
+    PageResponse<ProductResponse> listProducts(@PageableDefault(size = 20, sort = "sku") Pageable pageable) {
+        for(Sort.Order order : pageable.getSort()){
+            if(!SORTABLE.contains(order.getProperty())){
+                throw new InvalidSortException(order.getProperty());
+            }
+        }
         Page<ProductResponse> page = productService.listProducts(pageable).map(ProductResponse::from);
         return PageResponse.from(page);
     }
