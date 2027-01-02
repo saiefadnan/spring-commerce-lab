@@ -3,10 +3,15 @@ package com.example.orders.product;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.orders.web.PageResponse;
+
 import jakarta.validation.Valid;
+
+import org.springframework.data.domain.Page;
 
 import java.net.URI;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,5 +42,9 @@ public class ProductController {
         return ResponseEntity.created(location).body(response);
     }
     
-    
+    @GetMapping
+    PageResponse<ProductResponse> listProducts(Pageable pageable) {
+        Page<ProductResponse> page = productService.listProducts(pageable).map(ProductResponse::from);
+        return PageResponse.from(page);
+    }
 }

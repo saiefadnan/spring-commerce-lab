@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page; 
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class ProductService {
@@ -47,5 +49,10 @@ public class ProductService {
         }
         Product product = new Product(request.sku(), request.name(), request.price(), request.stock(), clock.instant());
         return repository.save(product);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<Product> listProducts(Pageable pageable) {
+        return repository.findAll(pageable);
     }
 }
