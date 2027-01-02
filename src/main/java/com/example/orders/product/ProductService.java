@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import java.math.BigDecimal;
 
 @Service
 public class ProductService {
@@ -54,9 +56,19 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Product> listProducts(Pageable pageable) {
+    public Page<Product> listProducts(String name, BigDecimal minPrice, BigDecimal maxPrice,Pageable pageable) {
+        Specification<Product> spec = Specification.unrestricted();
+        if (name != null && !name.isBlank()) {
+            spec = spec.and(ProductSpecifications.nameContains(name));
+        }
+        if (minPrice != null) {
+            spec = spec.and(ProductSpecifications.greaterThanOrEqualTo(minPrice));
+        }
+        if (maxPrice != null) {
+            spec = spec.and(ProductSpecifications.lessThanOrEqualTo(maxPrice));
+        }
         Sort stableSort = pageable.getSort().and(Sort.by("sku"));   
         Pageable stable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), stableSort);
-        return repository.findAll(stable);
+        return repository.findAll(spec, stable);
     }
 }
