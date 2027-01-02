@@ -17,7 +17,7 @@ public class ProductService {
     }
 
     private Product loadBySku(String sku){
-        return repository.findBySku(sku).orElseThrow(() -> new IllegalArgumentException("Unknown product sku: " + sku));
+        return repository.findBySku(sku).orElseThrow(() -> new ProductNotFoundException(sku));
     }
 
     @Transactional
