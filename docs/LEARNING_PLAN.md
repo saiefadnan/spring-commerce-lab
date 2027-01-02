@@ -15,12 +15,12 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 
 ## Current lesson
 
-**Lesson 10: Validation** (Phase 3: API design)
+**Lesson 11: Error handling (ProblemDetail)** (Phase 3: API design)
 
-- [x] Step 1: Bean Validation annotations on `CreateProductRequest` (`@NotBlank` for text, `@NotNull` for numbers because other constraints skip null, `@Size`, `@Positive`, `@PositiveOrZero`) and `@Valid` on the controller parameter
-- [x] Step 2: bad JSON gives a 400 that names no fields; the `MethodArgumentNotValidException` lists every failed field (seen via `ExceptionHandlerExceptionResolver` DEBUG logging in dev)
-- [ ] Step 3: input validation versus domain rules (why `Product.decreaseStock` keeps its own checks) ← **current**
-- [ ] Step 4: format rules with `@Pattern` (sku shape) and `null` versus a primitive `int`
+- [ ] Step 1: a `@RestControllerAdvice` with `@ExceptionHandler`, and an unknown sku returning 404 instead of 500 ← **current**
+- [ ] Step 2: conflicts as 409: duplicate sku (`IllegalStateException` from the service and `DataIntegrityViolationException` from the `UNIQUE` constraint) and not enough stock
+- [ ] Step 3: validation errors as 400 with a list of fields and messages (never the rejected values)
+- [ ] Step 4: a catch-all 500 that logs the details on the server and returns a generic ProblemDetail
 
 ## Full plan
 
@@ -44,8 +44,8 @@ Store products, users and orders in PostgreSQL with the schema under version con
 A clean, predictable HTTP API that never leaks internals.
 
 - [x] 9. DTOs + mapping
-- [ ] 10. Validation ← **current**
-- [ ] 11. Error handling (ProblemDetail)
+- [x] 10. Validation
+- [ ] 11. Error handling (ProblemDetail) ← **current**
 - [ ] 12. Pagination + OpenAPI
 
 ### Phase 4: Security
@@ -102,3 +102,4 @@ Talk to other systems without losing data or going down with them.
 - 2026-12-29: Lesson 7 done: Spring Data JPA with `ddl-auto=validate` (Flyway builds, Hibernate checks); `Product` entity with private fields, getters and no setters; `ProductRepository` with `findBySku` and an idempotent dev-only seeder; SQL and bind logging in dev; `open-in-view` off; optimistic locking via `V4` and `@Version`, proven with a throwaway two-copy demo; `decreaseStock` guards (`IllegalArgumentException` for bad input, `IllegalStateException` for insufficient stock); always use the return value of `save` (merge returns a new copy). Lesson 8 next.
 - 2026-12-30: Lesson 8 done: `ProductService` between controllers and repositories (injected dependencies `private final`); `@Transactional` with managed entities, snapshots and dirty checking (no explicit `save`, UPDATE flushed at commit); `reserveAll` with all-or-nothing rollback, auto-flush before queries, and sent-is-not-committed; detached entities lose changes without a transaction; `readOnly = true` for queries, and the silent no-write bug when it lands on a write method (it slipped into a commit and was fixed). Lesson 9 next.
 - 2026-12-31: Lesson 9 done: `ProductResponse` output DTO with a `from(Product)` mapper (no id, version or raw stock); `GET /api/v1/products/{sku}`; error responses hide the stack trace and message (`spring.web.error.*`); `CreateProductRequest` input DTO and `POST /api/v1/products` returning 201 with a `Location` header; mass assignment verified blocked in the DB (`id`, `version`, `createdAt` ignored); duplicate sku throws `IllegalStateException` (500 for now, 409 in Lesson 11); breaking versus non-breaking API changes and `/api/v2`; the service returns entities and the controller maps them; lazy loading and `LazyInitializationException` with open-in-view off previewed. Lesson 10 next.
+- 2027-01-02: Lesson 10 done: Bean Validation on `CreateProductRequest` with `@Valid` in the controller; `@NotBlank` for text, `@NotNull` for numbers (other constraints skip null), `@Size` matching the column lengths, `@Positive`/`@PositiveOrZero`, `@Pattern` with a custom message for the sku format; every failed field is reported at once (`MethodArgumentNotValidException`, seen via `ExceptionHandlerExceptionResolver` DEBUG in dev); three layers (DTO, domain, DB constraints) and why `@Version` cannot stop duplicate INSERTs; Jackson 3 rejects a missing primitive by default (`FAIL_ON_NULL_FOR_PRIMITIVES`), so required numbers use wrapper types plus `@NotNull` to get a named field error. Lesson 11 next.
