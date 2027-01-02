@@ -18,8 +18,8 @@ Goal: learn Spring Boot by building one secure, production-grade order/e-commerc
 **Lesson 11: Error handling (ProblemDetail)** (Phase 3: API design)
 
 - [x] Step 1: a `@RestControllerAdvice` with `@ExceptionHandler` (in `web/GlobalExceptionHandler`), and a custom `ProductNotFoundException` so an unknown sku returns 404 instead of 500
-- [ ] Step 2: conflicts as 409: a custom `DuplicateSkuException` from the service, and `DataIntegrityViolationException` from the `UNIQUE` race (fixed message, real cause only in the log) ← **current**
-- [ ] Step 3: extend `ResponseEntityExceptionHandler` and return validation errors as 400 with a list of fields and messages (never the rejected values)
+- [x] Step 2: conflicts as 409: a custom `DuplicateSkuException` from the service, and `DataIntegrityViolationException` from the `UNIQUE` race (fixed message, real cause only in the log)
+- [ ] Step 3: extend `ResponseEntityExceptionHandler` and return validation errors as 400 with a list of fields and messages (never the rejected values) ← **current**
 - [ ] Step 4: a catch-all 500 that logs the details on the server and returns a generic ProblemDetail
 
 Not enough stock (409) is mapped when an endpoint first reaches `decreaseStock` (the order lessons).
